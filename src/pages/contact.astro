@@ -148,6 +148,7 @@ const schema = {
                 });
                 var data = await res.json().catch(function () { return {}; });
                 if (res.ok && data.ok) {
+                  try { sessionStorage.setItem('npg-devis-envoye', '1'); } catch (e) {}
                   window.location.href = '/merci/';
                   return;
                 }

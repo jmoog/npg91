@@ -5,9 +5,6 @@
   var onScroll = function () {
     var y = window.scrollY;
     if (hd) hd.classList.toggle('is-scrolled', y > 8);
-    // Bandeau cookies : disparaît après 800 px de défilement (sans enregistrer de choix)
-    var cb = document.getElementById('cookie-banner');
-    if (cb && !cb.hidden && y > 800) cb.classList.add('is-gone');
     // Bouton flottant : visible après 400 px sur mobile
     var fab = document.getElementById('fab');
     if (fab) fab.classList.toggle('fab--visible', y > 400);

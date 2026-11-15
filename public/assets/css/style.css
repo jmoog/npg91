@@ -617,5 +617,4 @@ textarea.form__input { min-height: 140px; resize: vertical; }
 @media (max-width: 768px) { .fab { opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .25s ease, transform .25s ease, visibility .25s; } .fab.fab--visible { opacity: 1; visibility: visible; transform: none; } }
 
 /* Bandeau cookies : disparaît au défilement */
-.cookie-banner.is-gone { display: none; }
 .nw { white-space: nowrap; }

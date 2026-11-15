@@ -1,0 +1,106 @@
+---
+// Bandeau cookies sobre : Google Analytics (G-0MSVJD8R2N) n'est chargé qu'après « Accepter ».
+// Le chargeur et le Consent Mode sont dans le <head> (Layout.astro).
+---
+<div id="ck" class="ck" role="dialog" aria-live="polite" aria-label="Gestion des cookies" data-nosnippet hidden>
+  <svg class="ck__mascot" viewBox="0 0 80 80" aria-hidden="true">
+    <ellipse cx="40" cy="75" rx="19" ry="3.2" fill="#0b1d3a" opacity=".1"></ellipse>
+    <path class="ck__spark" d="M12 14l1.6 3.4L17 19l-3.4 1.6L12 24l-1.6-3.4L7 19l3.4-1.6z" fill="#4e9c3a"></path>
+    <path class="ck__spark ck__spark--2" d="M68 8l1.3 2.7L72 12l-2.7 1.3L68 16l-1.3-2.7L64 12l2.7-1.3z" fill="#1c5a96"></path>
+    <g class="ck__body">
+      <circle cx="40" cy="44" r="26" fill="#e3ad62" stroke="#b9792f" stroke-width="2.5"></circle>
+      <circle cx="66" cy="53" r="5.5" fill="#fff"></circle>
+      <circle cx="63.5" cy="60" r="4.2" fill="#fff"></circle>
+      <ellipse cx="23" cy="48" rx="2.6" ry="2.2" fill="#5b3a22"></ellipse>
+      <ellipse cx="29" cy="62" rx="2.4" ry="2" fill="#5b3a22"></ellipse>
+      <ellipse cx="46" cy="64" rx="2.2" ry="1.9" fill="#5b3a22"></ellipse>
+      <ellipse cx="56" cy="30" rx="2.2" ry="2" fill="#5b3a22"></ellipse>
+      <ellipse cx="30" cy="27" rx="2" ry="1.7" fill="#5b3a22"></ellipse>
+      <g class="ck__eyes">
+        <circle cx="33" cy="42" r="2.8" fill="#2f3337"></circle>
+        <circle cx="47" cy="42" r="2.8" fill="#2f3337"></circle>
+        <circle cx="34" cy="41" r="1" fill="#fff"></circle>
+        <circle cx="48" cy="41" r="1" fill="#fff"></circle>
+      </g>
+      <ellipse cx="27.5" cy="49" rx="3.2" ry="2" fill="#f08c7c" opacity=".75"></ellipse>
+      <ellipse cx="52.5" cy="49" rx="3.2" ry="2" fill="#f08c7c" opacity=".75"></ellipse>
+      <path d="M35.5 53.5q4.5 3.6 9 0" fill="none" stroke="#5b3a22" stroke-width="2" stroke-linecap="round"></path>
+    </g>
+  </svg>
+  <div class="ck__content">
+    <p class="ck__title">Un petit cookie avant de continuer ?</p>
+    <p class="ck__text">Avec votre accord, NPG mesure simplement la fréquentation du site (Google Analytics) pour l'améliorer. Pas de publicité, pas de revente de données.</p>
+    <div class="ck__actions">
+      <button type="button" class="ck__btn ck__btn--yes" data-ck="granted">Accepter</button>
+      <button type="button" class="ck__btn ck__btn--no" data-ck="denied">Refuser</button>
+    </div>
+    <p class="ck__note">Vous pouvez changer d'avis à tout moment via « Gérer les cookies » en bas de page. <a href="/politique-de-cookies-ue/">En savoir plus</a></p>
+  </div>
+</div>
+
+<style>
+  .ck { position: fixed; left: 20px; bottom: 20px; z-index: 90; display: flex; align-items: flex-start; gap: 16px; width: min(440px, calc(100vw - 40px)); padding: 20px 22px; background: var(--white); border-radius: var(--r-lg); box-shadow: 0 18px 50px rgba(11, 29, 58, .18); transition: opacity .3s ease, transform .3s ease; animation: ck-in .45s ease-out both; }
+  .ck[hidden] { display: none; }
+  .ck.is-gone { opacity: 0; transform: translateY(16px); pointer-events: none; }
+  @keyframes ck-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  .ck__mascot { flex: 0 0 64px; width: 64px; height: 64px; overflow: visible; }
+  .ck__body { transform-origin: 40px 70px; animation: ck-bob 3.2s ease-in-out infinite; }
+  .ck__eyes { transform-origin: 40px 42px; animation: ck-blink 4.5s infinite; }
+  .ck__spark { transform-box: fill-box; transform-origin: center; animation: ck-twinkle 2.4s ease-in-out infinite; }
+  .ck__spark--2 { animation-delay: 1.2s; }
+  @keyframes ck-bob { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg) translateY(-2px); } }
+  @keyframes ck-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+  @keyframes ck-twinkle { 0%, 100% { opacity: .2; transform: scale(.6); } 50% { opacity: 1; transform: scale(1); } }
+  .ck__content { min-width: 0; }
+  .ck__title { margin: 0 0 6px; font-size: 16px; font-weight: 700; line-height: 1.35; color: var(--text); }
+  .ck__text { margin: 0; font-size: 14px; line-height: 1.6; color: var(--text-mid); }
+  .ck__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .ck__btn { width: auto; padding: 10px 20px; font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.2; border: 0; border-radius: var(--r); cursor: pointer; transition: background-color .2s ease, color .2s ease; }
+  .ck__btn--yes { color: var(--white); background: var(--green); }
+  .ck__btn--yes:hover { background: var(--green-d); }
+  .ck__btn--no { color: var(--text); background: var(--light); }
+  .ck__btn--no:hover { background: var(--gray); }
+  .ck__note { margin: 12px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--text-mid); }
+  .ck__note a { color: var(--blue); text-underline-offset: 3px; }
+  @media (max-width: 600px) {
+    .ck { left: 10px; right: 10px; bottom: 10px; width: auto; gap: 12px; padding: 16px; text-align: left; }
+    .ck__mascot { flex-basis: 48px; width: 48px; height: 48px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ck, .ck__body, .ck__eyes, .ck__spark { animation: none; } }
+</style>
+
+<script is:inline>
+  (function () {
+    var K = 'npg91-cookies', MAX = 395 * 864e5; // choix conservé 13 mois (CNIL)
+    var ck = document.getElementById('ck');
+    if (!ck) return;
+    function read() { try { var c = JSON.parse(localStorage.getItem(K) || 'null'); return c && Date.now() - c.t < MAX ? c.v : null; } catch (e) { return null; } }
+    function save(v) { try { localStorage.setItem(K, JSON.stringify({ v: v, t: Date.now() })); } catch (e) {} }
+    function clearGa() {
+      var h = location.hostname.replace(/^www\./, '');
+      document.cookie.split(';').forEach(function (c) {
+        var n = c.split('=')[0].trim();
+        if (/^(_ga|_gid|_gat)/.test(n)) ['', ';domain=' + h, ';domain=.' + h].forEach(function (d) { document.cookie = n + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/' + d; });
+      });
+    }
+    function show() { ck.hidden = false; ck.classList.remove('is-gone'); }
+    function hide() { ck.hidden = true; }
+    ck.querySelectorAll('[data-ck]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-ck'), prev = read();
+        save(v); hide();
+        if (v === 'granted') { window.npgLoadGA && window.npgLoadGA(); }
+        else { window.gtag && gtag('consent', 'update', { analytics_storage: 'denied' }); clearGa(); if (prev === 'granted') location.reload(); }
+      });
+    });
+    document.querySelectorAll('[data-cookies-open]').forEach(function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); show(); });
+    });
+    if (!read()) {
+      show();
+      // Sans choix, le bandeau s'efface après 800 px de défilement (il revient à la page suivante)
+      var onScroll = function () { if (window.scrollY > 800) { ck.classList.add('is-gone'); window.removeEventListener('scroll', onScroll); } };
+      window.addEventListener('scroll', onScroll, { passive: true });
+    }
+  })();
+</script>

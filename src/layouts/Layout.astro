@@ -2,11 +2,12 @@
 // src/layouts/Layout.astro — Optimisé Lighthouse (perfs : fonts inline, preload LCP, GA différé)
 //   - @font-face inline dans <head> + preload des 2 poids critiques
 //   - CSS principal après les fonts, avant le rendu
-//   - Google Analytics chargé en defer en fin de body (ne bloque pas FCP)
+//   - Google Analytics (Consent Mode v2) chargé uniquement après acceptation des cookies
 //   - Possibilité de preload une image LCP via la prop `lcpImage`
 import SEO from '../components/SEO.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import Cookies from '../components/Cookies.astro';
 import { SITE } from '../config';
 
 interface Props {
@@ -34,6 +35,27 @@ const {
 <html lang="fr">
 <head>
   <script is:inline>document.documentElement.classList.add('js');</script>
+  <!-- Google Analytics 4 : Consent Mode v2, chargé uniquement après « Accepter » -->
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied' });
+    gtag('js', new Date());
+    gtag('config', 'G-0MSVJD8R2N');
+    window.npgLoadGA = function () {
+      if (window.__npgGA) return; window.__npgGA = true;
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+      var s = document.createElement('script'); s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-0MSVJD8R2N';
+      document.head.appendChild(s);
+    };
+    try {
+      var K = 'npg91-cookies', old = localStorage.getItem('npg-cookie-consent');
+      if (old && !localStorage.getItem(K)) { localStorage.setItem(K, JSON.stringify({ v: old === 'accepted' ? 'granted' : 'denied', t: Date.now() })); localStorage.removeItem('npg-cookie-consent'); }
+      var c = JSON.parse(localStorage.getItem(K) || 'null');
+      if (c && c.v === 'granted' && Date.now() - c.t < 395 * 864e5) window.npgLoadGA();
+    } catch (e) {}
+  </script>
 
   <SEO
     title={title}
@@ -91,142 +113,23 @@ const {
   <!-- JS principal (différé, après le rendu) -->
   <script src="/assets/js/main.js" defer></script>
 
-  <!-- ═══ BANDEAU COOKIES + GA4 (chargé après consentement uniquement) ═══ -->
-  <style>
-    .cookie-banner {
-      position: fixed;
-      bottom: 1rem;
-      left: 1rem;
-      right: 1rem;
-      max-width: 540px;
-      margin: 0 auto;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.1rem 1.3rem;
-      box-shadow: 0 12px 40px rgba(0,0,0,.18);
-      z-index: 9999;
-      animation: cookieSlideUp .35s ease-out;
-    }
-    @keyframes cookieSlideUp {
-      from { transform: translateY(120%); opacity: 0; }
-      to   { transform: translateY(0);    opacity: 1; }
-    }
-    .cookie-banner__inner {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    .cookie-banner__icon {
-      font-size: 2rem;
-      line-height: 1;
-      flex-shrink: 0;
-      animation: cookieWobble 3s ease-in-out infinite;
-    }
-    @keyframes cookieWobble {
-      0%, 100% { transform: rotate(0deg); }
-      25%      { transform: rotate(-8deg); }
-      75%      { transform: rotate(8deg); }
-    }
-    .cookie-banner__text {
-      margin: 0;
-      flex: 1;
-      min-width: 200px;
-      font-size: .85rem;
-      line-height: 1.45;
-      color: var(--text);
-    }
-    .cookie-banner__text a { color: var(--blue); }
-    .cookie-banner__actions {
-      display: flex;
-      gap: .5rem;
-      flex-shrink: 0;
-    }
-    .cookie-banner__btn {
-      padding: .55rem 1.1rem;
-      border-radius: 8px;
-      font-size: .85rem;
-      font-weight: 700;
-      cursor: pointer;
-      border: none;
-      transition: transform .15s, background .15s;
-    }
-    .cookie-banner__btn:hover { transform: translateY(-1px); }
-    .cookie-banner__btn--accept {
-      background: var(--red);
-      color: #fff;
-    }
-    .cookie-banner__btn--accept:hover { background: var(--red-d); }
-    .cookie-banner__btn--ghost {
-      background: transparent;
-      color: var(--muted);
-      text-decoration: underline;
-      padding: .55rem .8rem;
-    }
-    .cookie-banner__btn--ghost:hover { color: var(--text); }
-    @media(max-width: 480px) {
-      .cookie-banner { padding: 1rem; bottom: .5rem; left: .5rem; right: .5rem; }
-      .cookie-banner__inner { flex-direction: column; align-items: stretch; text-align: center; }
-      .cookie-banner__actions { justify-content: center; }
-    }
-  </style>
+  <Cookies />
 
-  <div id="cookie-banner" class="cookie-banner" hidden>
-    <div class="cookie-banner__inner">
-      <span class="cookie-banner__icon" aria-hidden="true">🍪</span>
-      <p class="cookie-banner__text">
-        Ce site utilise des cookies de mesure d'audience pour améliorer votre expérience. <a href="/politique-de-cookies-ue/">En savoir plus</a>.
-      </p>
-      <div class="cookie-banner__actions">
-        <button id="cookie-decline" class="cookie-banner__btn cookie-banner__btn--ghost" type="button">Refuser</button>
-        <button id="cookie-accept"  class="cookie-banner__btn cookie-banner__btn--accept" type="button">Accepter</button>
-      </div>
-    </div>
-  </div>
-
+  <!-- Mesure d'audience : clics sur le téléphone / WhatsApp et demandes envoyées (envoyés seulement si les cookies sont acceptés) -->
   <script is:inline>
-    (function() {
-      var KEY = 'npg-cookie-consent';
-      var GA_ID = 'G-0MSVJD8R2N'; // GA4 NPG — chargé après consentement (RGPD)
-
-      function loadGA() {
-        if (!GA_ID) return; // pas d'ID configuré → aucune mesure d'audience chargée
-        if (window.__npgGALoaded) return;
-        window.__npgGALoaded = true;
-        var s = document.createElement('script');
-        s.async = true;
-        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
-        document.head.appendChild(s);
-        window.dataLayer = window.dataLayer || [];
-        window.gtag = function(){ window.dataLayer.push(arguments); };
-        window.gtag('js', new Date());
-        window.gtag('config', GA_ID, { anonymize_ip: true });
-      }
-
-      var banner = document.getElementById('cookie-banner');
-      var btnYes = document.getElementById('cookie-accept');
-      var btnNo  = document.getElementById('cookie-decline');
-      var stored = null;
-      try { stored = localStorage.getItem(KEY); } catch (e) {}
-
-      if (stored === 'accepted') {
-        loadGA();
-      } else if (stored !== 'declined') {
-        // Premier visiteur : on montre le bandeau après un court délai
-        setTimeout(function(){ if (banner) banner.hidden = false; }, 800);
-      }
-
-      btnYes && btnYes.addEventListener('click', function() {
-        try { localStorage.setItem(KEY, 'accepted'); } catch (e) {}
-        if (banner) banner.hidden = true;
-        loadGA();
+    (function () {
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href*="wa.me/"]');
+        if (!a) return;
+        var zone = a.closest('header, #nav') ? 'en-tete' : a.closest('footer') ? 'pied-de-page' : a.closest('#fab') ? 'bouton-flottant' : 'page';
+        gtag('event', a.href.indexOf('tel:') === 0 ? 'clic_telephone' : 'clic_whatsapp', { emplacement: zone });
       });
-
-      btnNo && btnNo.addEventListener('click', function() {
-        try { localStorage.setItem(KEY, 'declined'); } catch (e) {}
-        if (banner) banner.hidden = true;
-      });
+      try {
+        if (sessionStorage.getItem('npg-devis-envoye')) {
+          sessionStorage.removeItem('npg-devis-envoye');
+          gtag('event', 'demande_devis');
+        }
+      } catch (e) {}
     })();
   </script>
 </body>
