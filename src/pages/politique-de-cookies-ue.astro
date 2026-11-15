@@ -2,6 +2,8 @@
 // src/pages/politique-de-cookies-ue.astro
 import Layout from '../layouts/Layout.astro';
 import { SITE } from '../config';
+import H1 from '../components/H1.astro';
+import Btn from '../components/Btn.astro';
 ---
 
 <Layout
@@ -10,17 +12,17 @@ import { SITE } from '../config';
   canonical={`${SITE.url}/politique-de-cookies-ue/`}
 >
 
-  <section class="page-hero">
-    <div class="container">
-      <nav class="breadcrumb">
-        <a href="/">Accueil</a><span>›</span><span>Politique de cookies</span>
+  <section class="phead">
+    <div class="phead__inner" data-anim>
+      <nav class="crumbs" aria-label="Fil d'Ariane">
+        <a href="/">Accueil</a><span aria-hidden="true">›</span><span aria-current="page">Politique de cookies</span>
       </nav>
-      <h1>Politique de cookies</h1>
+      <div class="phead__title"><H1 line="Politique de cookies" /></div>
     </div>
   </section>
 
-  <div class="content-wrap">
-    <div class="container static-wrap">
+  <div class="prose-wrap">
+    <div class="prose" data-anim>
 
       <p>Cette page décrit les cookies utilisés sur le site <strong>{SITE.url}</strong>, édité par NPG, et les moyens dont vous disposez pour les paramétrer ou les refuser.</p>
 

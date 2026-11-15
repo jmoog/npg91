@@ -1,0 +1,26 @@
+---
+// H1 sur deux lignes maximum, jamais trois.
+// - avec `accent` : ligne 1 et accent chacun sur une ligne (taille calculée sur la largeur réelle
+//   des caractères d'Inter Bold) ; sous 600 px, accent en ligne et deux lignes au total.
+// - sans `accent` : texte d'un seul tenant, taille calculée pour tenir sur deux lignes.
+// Les mots composés (noms de communes) sont protégés de la coupure en fin de ligne,
+// sans modifier le texte (le tiret reste un tiret normal).
+interface Props { line: string; accent?: string; blue?: boolean }
+const { line, accent, blue = false } = Astro.props;
+const tokens = line.split(' ');
+const aTokens = (accent ?? '').split(' ');
+
+// Largeurs mesurées d'Inter 700 (letter-spacing -0.015em), en em
+const W: Record<string, number> = {"0":.659,"1":.416,"2":.614,"3":.631,"4":.661,"5":.607,"6":.634,"7":.584,"8":.636,"9":.634,a:.566,b:.615,c:.573,d:.615,e:.581,f:.346,g:.617,h:.608,i:.256,j:.256,k:.565,l:.256,m:.898,n:.608,o:.598,p:.615,q:.615,r:.399,s:.545,t:.342,u:.608,v:.585,w:.835,x:.565,y:.587,z:.558,A:.745,B:.647,C:.725,D:.707,E:.592,F:.572,G:.736,H:.732,I:.266,J:.569,K:.704,L:.55,M:.917,N:.747,O:.756,P:.633,Q:.762,R:.642,S:.64,T:.652,U:.717,V:.745,W:1.042,X:.723,Y:.716,Z:.649,"é":.581,"è":.581,"ê":.581,"à":.566,"â":.566,"î":.256,"ï":.398,"ô":.598,"û":.608,"ù":.608,"ç":.573,"É":.592,"È":.592,"À":.745,"Â":.745,"Î":.266,"Ô":.756," ":.222,"-":.453,"’":.296,"'":.324,".":.319,",":.319,"(":.35,")":.35,"—":.9,"?":.5};
+const width = (s: string) => [...s].reduce((t, c) => t + (W[c] ?? .62), 0);
+const w = accent ? (Math.max(width(line), width(accent)) * 1.03).toFixed(3) : '0';
+const wt = accent ? ((width(line) + W[' '] + width(accent)) * 1.3).toFixed(3) : '0';
+const w2 = (width(line) * 1.32).toFixed(3);
+---
+{accent ? (
+  <h1 class="h1" style={`--w:${w};--wt:${wt}`}>
+    <span class="h1__line">{tokens.map((t, i) => <>{i > 0 && ' '}{t.includes('-') ? <span class="nw">{t}</span> : t}</>)}</span>{' '}<span class={`h1__accent${blue ? ' h1__accent--blue' : ''}`}>{aTokens.map((t, i) => <>{i > 0 && ' '}{t.includes('-') ? <span class="nw">{t}</span> : t}</>)}</span>
+  </h1>
+) : (
+  <h1 class="h1 h1--auto" style={`--w2:${w2}`}><span class="h1__line">{tokens.map((t, i) => <>{i > 0 && ' '}{t.includes('-') ? <span class="nw">{t}</span> : t}</>)}</span></h1>
+)}

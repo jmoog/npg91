@@ -1,0 +1,47 @@
+---
+// Boutons du design NPG : message (vert, flèche cerclée), téléphone (smartphone animé, numéro en 06),
+// téléphone sur fond foncé, e-mail (arobase), WhatsApp, lien externe.
+import Icon from './Icon.astro';
+import { SITE } from '../config';
+interface Props {
+  kind: 'msg' | 'tel' | 'tel-light' | 'mail' | 'wa' | 'link';
+  label?: string;
+  href?: string;
+  class?: string;
+  icon?: string;
+  external?: boolean;
+}
+const { kind, label, href, class: cls = '', icon, external = false } = Astro.props;
+const wa = `https://wa.me/33${SITE.telLink.replace(/^0/, '')}`;
+const ext = external ? { target: '_blank', rel: 'noopener' } : {};
+---
+{kind === 'msg' && (
+  <a class={`btn btn--devis ${cls}`} href={href ?? '/contact/'} {...ext}>
+    <span>{label ?? 'Envoyer un message'}</span>
+    <Icon name="arrow" class="btn__arrow" />
+  </a>
+)}
+{(kind === 'tel' || kind === 'tel-light') && (
+  <a class={`btn btn--${kind} ${cls}`} href={`tel:${SITE.telLink}`} aria-label={`Appeler le ${SITE.tel}`}>
+    <Icon name="mobile" class="ico" />
+    <span class="btn__label">{label ?? SITE.tel}</span>
+  </a>
+)}
+{kind === 'mail' && (
+  <a class={`btn btn--mail ${cls}`} href={`mailto:${SITE.email}`}>
+    <Icon name="at" class="ico" />
+    <span>{label ?? SITE.email}</span>
+  </a>
+)}
+{kind === 'wa' && (
+  <a class={`btn btn--wa ${cls}`} href={wa} target="_blank" rel="noopener" aria-label="Discuter sur WhatsApp">
+    <Icon name="whatsapp" class="ico" />
+    <span>{label ?? 'WhatsApp'}</span>
+  </a>
+)}
+{kind === 'link' && (
+  <a class={`btn btn--mail ${cls}`} href={href} {...ext}>
+    {icon && <Icon name={icon} class="ico" />}
+    <span>{label}</span>
+  </a>
+)}

@@ -1,0 +1,94 @@
+---
+// Icônes SVG inline. `mobile` = smartphone avec ondes animées (numéro en 06).
+interface Props { name: string; class?: string }
+const { name, class: cls = '' } = Astro.props;
+const base = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', class: cls };
+---
+{name === 'arrow' && (
+  <svg {...base} stroke-width="2.4"><path d="M5 12h14" /><path d="M13 6l6 6-6 6" /></svg>
+)}
+{name === 'mobile' && (
+  <svg {...base} stroke-width="1.8">
+    <rect x="3" y="4" width="10" height="17" rx="2" /><path d="M7 18h2" />
+    <path d="M16 9.5a3.5 3.5 0 0 1 0 5"><animate attributeName="opacity" values="0;1;0" dur="1.6s" repeatCount="indefinite" /></path>
+    <path d="M18.5 7a7 7 0 0 1 0 10"><animate attributeName="opacity" values="0;1;0" dur="1.6s" begin="0.3s" repeatCount="indefinite" /></path>
+  </svg>
+)}
+{name === 'at' && (
+  <svg {...base} stroke-width="1.9"><circle cx="12" cy="12" r="4" /><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8" /></svg>
+)}
+{name === 'check' && (
+  <svg {...base} stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+)}
+{name === 'pin' && (
+  <svg {...base} stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+)}
+{name === 'clock' && (
+  <svg {...base} stroke-width="1.8"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+)}
+{name === 'chevron' && (
+  <svg {...base} stroke-width="2.2"><path d="M6 9l6 6 6-6" /></svg>
+)}
+{name === 'menu' && (
+  <svg {...base} stroke-width="2.2"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+)}
+{name === 'close' && (
+  <svg {...base} stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18" /></svg>
+)}
+{name === 'external' && (
+  <svg {...base} stroke-width="2"><path d="M14 4h6v6" /><path d="M20 4l-9 9" /><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
+)}
+{name === 'building' && (
+  <svg {...base} stroke-width="1.8"><path d="M3 21h18" /><path d="M5 21V10l7-5 7 5v11" /><path d="M9 21v-5h6v5" /><path d="M9 11h.01M15 11h.01" /></svg>
+)}
+{name === 'whatsapp' && (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class={cls}><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+)}
+{name === 'star' && (
+  <svg {...base} stroke-width="1.9"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" /></svg>
+)}
+{name === 'phone-fab' && (
+  <svg viewBox="0 0 24 24" aria-hidden="true" class={cls}><path fill="currentColor" d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1.003 1.003 0 011.01-.24c1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.1.31.03.66-.25 1.02l-2.2 2.2z"/></svg>
+)}
+{/* Icônes du bandeau de confiance (duotone bleu / vert) */}
+{name === 't-shield' && (
+  <svg viewBox="0 0 64 64" aria-hidden="true" class={cls}>
+    <path d="M32 6c-7 5-14 7-22 9v15c0 14 9 23 22 29 13-6 22-15 22-29V15c-8-2-15-4-22-9Z" fill="#1c5a96" />
+    <path d="M32 12c-5.5 3.6-11 5.5-16.5 7v11c0 10.5 6.5 17.5 16.5 22.5 10-5 16.5-12 16.5-22.5V19C43 17.5 37.5 15.6 32 12Z" fill="#fff" />
+    <path d="M23 32l6.5 6.5L42 25" fill="none" stroke="#4e9c3a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+)}
+{name === 't-devis' && (
+  <svg viewBox="0 0 64 64" aria-hidden="true" class={cls}>
+    <rect x="12" y="6" width="34" height="46" rx="6" fill="#09306a" transform="rotate(-6 29 29)" />
+    <rect x="16" y="8" width="34" height="46" rx="6" fill="#fff" stroke="#d6dde8" stroke-width="1.5" />
+    <rect x="21" y="15" width="14" height="4" rx="2" fill="#1c5a96" />
+    <path d="M21 26h22M21 33h17M21 40h10" stroke="#c3ccd8" stroke-width="3" stroke-linecap="round" />
+    <circle cx="47" cy="46" r="11" fill="#4e9c3a" />
+    <path d="M42 46l3.5 3.5L52 43" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+)}
+{name === 't-leaf' && (
+  <svg viewBox="0 0 64 64" aria-hidden="true" class={cls}>
+    <path d="M14 50C8 26 24 10 54 9c2 27-12 44-40 41Z" fill="#4e9c3a" />
+    <path d="M14 50C24 38 33 29 45 20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" />
+    <path d="M29 36l-1-9M37 28l9-1" stroke="#fff" stroke-width="2.6" stroke-linecap="round" />
+    <path d="M47 36c-4 6-9 11-9 16a9 9 0 0 0 18 0c0-5-5-10-9-16Z" fill="#1c5a96" />
+  </svg>
+)}
+{name === 't-calendar' && (
+  <svg viewBox="0 0 64 64" aria-hidden="true" class={cls}>
+    <rect x="8" y="12" width="48" height="44" rx="7" fill="#fff" stroke="#d6dde8" stroke-width="1.5" />
+    <path d="M8 19a7 7 0 0 1 7-7h34a7 7 0 0 1 7 7v6H8Z" fill="#1c5a96" />
+    <rect x="18" y="6" width="5" height="12" rx="2.5" fill="#09306a" /><rect x="41" y="6" width="5" height="12" rx="2.5" fill="#09306a" />
+    <path d="M23 40l6 6 12-13" fill="none" stroke="#4e9c3a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+)}
+{name === 't-team' && (
+  <svg viewBox="0 0 64 64" aria-hidden="true" class={cls}>
+    <circle cx="22" cy="22" r="8" fill="#1c5a96" /><path d="M8 50c0-9 6-15 14-15s14 6 14 15Z" fill="#1c5a96" />
+    <circle cx="43" cy="20" r="9" fill="#09306a" /><path d="M27 52c0-10 7-17 16-17s16 7 16 17Z" fill="#09306a" />
+    <circle cx="51" cy="44" r="9" fill="#4e9c3a" stroke="#fff" stroke-width="2.5" />
+    <path d="M47 44l3 3 5-6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+)}

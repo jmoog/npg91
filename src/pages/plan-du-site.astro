@@ -2,6 +2,8 @@
 // src/pages/plan-du-site.astro
 import Layout from '../layouts/Layout.astro';
 import { SITE } from '../config';
+import H1 from '../components/H1.astro';
+import Btn from '../components/Btn.astro';
 import { SERVICES } from '../data/services';
 import { VILLES } from '../data/villes';
 
@@ -17,21 +19,21 @@ const villes = VILLES.map(v => ({ href: `/entreprise-nettoyage-${v.slug}/`, nom:
   canonical={`${SITE.url}/plan-du-site`}
 >
 
-  <section class="page-hero">
-    <div class="container">
-      <nav class="breadcrumb">
-        <a href="/">Accueil</a><span>›</span><span>Plan du site</span>
+  <section class="phead">
+    <div class="phead__inner" data-anim>
+      <nav class="crumbs" aria-label="Fil d'Ariane">
+        <a href="/">Accueil</a><span aria-hidden="true">›</span><span aria-current="page">Plan du site</span>
       </nav>
-      <h1>Plan du site</h1>
+      <div class="phead__title"><H1 line="Plan du site" /></div>
     </div>
   </section>
 
-  <div class="content-wrap">
-    <div class="container sitemap">
+  <div class="wrap-html-sitemap sp-html-sitemap">
+    <div style="display:contents">
 
-      <div class="sitemap__section">
-        <h2>Pages principales</h2>
-        <ul class="sitemap__list">
+      <div class="sp-wrap-cpt" data-anim>
+        <h2 class="sp-cpt-name">Pages principales</h2>
+        <ul class="sp-list-posts">
           <li><a href="/">Accueil</a></li>
           <li><a href="/a-propos/">À propos</a></li>
           <li><a href="/contact/">Contact</a></li>
@@ -41,20 +43,20 @@ const villes = VILLES.map(v => ({ href: `/entreprise-nettoyage-${v.slug}/`, nom:
         </ul>
       </div>
 
-      <div class="sitemap__section">
-        <h2>Nos prestations</h2>
+      <div class="sp-wrap-cpt" data-anim>
+        <h2 class="sp-cpt-name">Nos prestations</h2>
         <p style="margin:0 0 .75rem;"><a href="/services/"><strong>Toutes nos prestations de nettoyage</strong></a></p>
-        <ul class="sitemap__list">
+        <ul class="sp-list-posts">
           {prestations.map(p => (
             <li><a href={p.href}>{p.nom}</a></li>
           ))}
         </ul>
       </div>
 
-      <div class="sitemap__section">
-        <h2>Zones d'intervention</h2>
+      <div class="sp-wrap-cpt" data-anim>
+        <h2 class="sp-cpt-name">Zones d'intervention</h2>
         <p style="margin:0 0 .75rem;">Nettoyage dans l'Essonne (91), commune par commune :</p>
-        <ul class="sitemap__list">
+        <ul class="sp-list-posts">
           {villes.map(v => (
             <li><a href={v.href}>Nettoyage à {v.nom}</a></li>
           ))}

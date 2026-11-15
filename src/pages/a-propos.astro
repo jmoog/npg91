@@ -2,6 +2,8 @@
 // src/pages/a-propos.astro
 import Layout from '../layouts/Layout.astro';
 import { SITE } from '../config';
+import H1 from '../components/H1.astro';
+import Btn from '../components/Btn.astro';
 
 const IMG = '/assets/img/photos-npg';
 
@@ -20,23 +22,23 @@ const schema = {
   schema={schema}
 >
 
-  <section class="page-hero">
-    <div class="container">
-      <nav class="breadcrumb">
-        <a href="/">Accueil</a><span>›</span><span>À propos</span>
+  <section class="phead">
+    <div class="phead__inner" data-anim>
+      <nav class="crumbs" aria-label="Fil d'Ariane">
+        <a href="/">Accueil</a><span aria-hidden="true">›</span><span aria-current="page">À propos</span>
       </nav>
-      <h1>NPG — Une équipe de professionnels du nettoyage</h1>
-      <p class="page-hero__desc">Une entreprise familiale au service des entreprises, des syndics de copropriété et des particuliers, partout dans l'Essonne (91).</p>
+      <div class="phead__title"><H1 line="NPG — Une équipe de professionnels du nettoyage" /></div>
+      <p class="phead__lead">Une entreprise familiale au service des entreprises, des syndics de copropriété et des particuliers, partout dans l'Essonne (91).</p>
     </div>
   </section>
 
-  <div class="content-wrap">
-    <div class="container static-wrap">
+  <div class="prose-wrap">
+    <div class="prose" data-anim>
 
       <p>NPG est une équipe de professionnels au service des entreprises, des syndics de copropriété et des particuliers. Nous travaillons en équipe. De petite taille, nous nous adaptons aux besoins de nos clients : cette souplesse est un gage de qualité et de réactivité.</p>
 
       <p style="margin:1.5rem 0;">
-        <img src={`${IMG}/bg-camions-npg-parking-2.webp`} alt="La flotte de véhicules NPG, entreprise de nettoyage dans l'Essonne (91)" loading="lazy" width="1200" height="675" style="width:100%;border-radius:14px;" />
+        <img src={`${IMG}/bg-camions-npg-parking-2.webp`} alt="La flotte de véhicules NPG, entreprise de nettoyage dans l'Essonne (91)" loading="lazy" width="1200" height="675" />
       </p>
 
       <h2>Notre histoire</h2>
@@ -44,7 +46,7 @@ const schema = {
       <p>La crise de la Covid a mis en évidence l'importance de l'hygiène et de la propreté pour le bon fonctionnement de notre économie et de notre société. Sur le lieu de travail comme à la maison, salariés et particuliers attachent désormais beaucoup d'importance à leur cadre de vie. La propreté d'un lieu de travail, d'un lieu à vivre, est devenue une préoccupation majeure.</p>
 
       <p style="margin:1.5rem 0;">
-        <img src={`${IMG}/camion-npg-devant-residence-de-charme-npg.webp`} alt="Camionnette NPG devant une résidence de charme, entreprise de nettoyage dans l'Essonne (91)" loading="lazy" width="1200" height="675" style="width:100%;border-radius:14px;" />
+        <img src={`${IMG}/camion-npg-devant-residence-de-charme-npg.webp`} alt="Camionnette NPG devant une résidence de charme, entreprise de nettoyage dans l'Essonne (91)" loading="lazy" width="1200" height="675" />
       </p>
 
       <h2>Pourquoi nous choisir ?</h2>
@@ -63,32 +65,16 @@ const schema = {
     </div>
   </div>
 
-  <section class="ap-cta">
-    <div class="container">
-      <div class="ap-cta__box">
-        <h2>Confiez l'entretien de vos locaux à NPG</h2>
-        <p>Bureaux, copropriétés, commerces, sites industriels ou espaces verts : NPG intervient dans tout l'Essonne (91), du lundi au vendredi de 7h à 21h. Déplacement gratuit pour évaluer vos besoins, sans engagement.</p>
-        <div class="ap-cta__btns">
-          <a href={`tel:${SITE.telLink}`} class="btn btn--red">{SITE.tel}</a>
-          <a href="/contact/" class="btn btn--white">Envoyer un message</a>
-        </div>
+  <section class="cta cta--solo">
+    <div class="cta__body" data-anim>
+      <h2 class="h2 h2--light">Confiez l'entretien de vos locaux à NPG</h2>
+      <p class="cta__text">Bureaux, copropriétés, commerces, sites industriels ou espaces verts : NPG intervient dans tout l'Essonne (91), du lundi au vendredi de 7h à 21h. Déplacement gratuit pour évaluer vos besoins, sans engagement.</p>
+      <div class="actions">
+        <Btn kind="tel-light" />
+        <Btn kind="msg" />
       </div>
     </div>
   </section>
 
 </Layout>
 
-<style>
-.ap-cta { padding: 1rem 0 4rem; }
-.ap-cta__box {
-  background: var(--blue-d);
-  border-radius: 20px;
-  padding: 2.5rem 2rem;
-  text-align: center;
-  max-width: 860px;
-  margin: 0 auto;
-}
-.ap-cta__box h2 { color: #fff; margin: 0 0 .75rem; font-size: clamp(1.3rem, 2.6vw, 1.8rem); line-height: 1.25; }
-.ap-cta__box p { color: rgba(255,255,255,.85); margin: 0 auto 1.6rem; max-width: 620px; line-height: 1.65; }
-.ap-cta__btns { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
-</style>

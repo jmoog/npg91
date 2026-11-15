@@ -2,6 +2,8 @@
 // src/pages/galerie.astro
 import Layout from '../layouts/Layout.astro';
 import { SITE } from '../config';
+import H1 from '../components/H1.astro';
+import Btn from '../components/Btn.astro';
 
 const IMG = '/assets/img/photos-npg';
 
@@ -39,36 +41,29 @@ const photos = [
   canonical={`${SITE.url}/galerie/`}
 >
 
-  <section class="page-hero">
-    <div class="container">
-      <nav class="breadcrumb">
-        <a href="/">Accueil</a><span>›</span><span>Galerie</span>
+  <section class="phead">
+    <div class="phead__inner" data-anim>
+      <nav class="crumbs" aria-label="Fil d'Ariane">
+        <a href="/">Accueil</a><span aria-hidden="true">›</span><span aria-current="page">Galerie</span>
       </nav>
-      <h1>Nos chantiers de nettoyage en images</h1>
-      <p class="page-hero__desc">Quelques interventions réalisées dans l'Essonne (91) — bureaux, parties communes, sols, vitres, espaces verts et nettoyage haute pression.</p>
+      <div class="phead__title"><H1 line="Nos chantiers de nettoyage en images" /></div>
+      <p class="phead__lead">Quelques interventions réalisées dans l'Essonne (91) — bureaux, parties communes, sols, vitres, espaces verts et nettoyage haute pression.</p>
     </div>
   </section>
 
-  <div class="content-wrap">
-    <div class="container">
-
-      <p>Ces photos sont issues de chantiers réalisés par NPG dans l'Essonne et les communes limitrophes. Elles donnent un aperçu de notre travail au quotidien : entretien de bureaux et de locaux, nettoyage des parties communes, remise en état des sols, lavage des surfaces vitrées, entretien des espaces verts et nettoyage extérieur haute pression. Pour un projet précis, contactez-nous au {SITE.tel} ou via le <a href="/contact/">formulaire de contact</a>.</p>
-
-      <div class="galerie-grid">
-        {photos.map(p => (
-          <div class="galerie-item">
-            <img src={p.src} alt={p.alt} loading="lazy">
-          </div>
-        ))}
-      </div>
-
-      <div class="cluster-cta" style="margin-top:3rem">
-        <h3>Un projet de nettoyage dans l'Essonne ?</h3>
-        <p>Intervention dans tout le département, sur devis et sans engagement.</p>
-        <a href="/contact/" class="btn btn--red">Envoyer un message</a>
-      </div>
-
+  <section class="section">
+    <p class="note" data-anim>Ces photos sont issues de chantiers réalisés par NPG dans l'Essonne et les communes limitrophes. Elles donnent un aperçu de notre travail au quotidien : entretien de bureaux et de locaux, nettoyage des parties communes, remise en état des sols, lavage des surfaces vitrées, entretien des espaces verts et nettoyage extérieur haute pression. Pour un projet précis, contactez-nous au {SITE.tel} ou via le <a href="/contact/">formulaire de contact</a>.</p>
+    <div class="gallery">
+      {photos.map(p => (
+        <figure class="gallery__item" data-anim>
+          <img src={p.src} alt={p.alt} loading="lazy">
+        </figure>
+      ))}
     </div>
-  </div>
-
+    <div class="boxcta" data-anim>
+      <h3>Un projet de nettoyage dans l'Essonne ?</h3>
+      <p>Intervention dans tout le département, sur devis et sans engagement.</p>
+      <Btn kind="msg" />
+    </div>
+  </section>
 </Layout>
