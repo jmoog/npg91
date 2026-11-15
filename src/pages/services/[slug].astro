@@ -22,24 +22,9 @@ const related = s.related.map(slug => SERVICE_BY_SLUG[slug]).filter(Boolean);
 // Prestataire : on référence l'entité CleaningService canonique (#organization,
 // définie en entier sur la home) tout en embarquant ses champs clés, pour que la
 // page service soit auto-suffisante si Google la crawle isolément.
-const provider = {
-  '@type':    ['CleaningService', 'LocalBusiness'],
-  '@id':      `${SITE.url}/#organization`,
-  name:        SITE.nom,
-  url:         SITE.url,
-  telephone:   SITE.tel.replace(/\s/g, '').replace(/^0/, '+33'),
-  image:       `${SITE.url}${SITE.logo}`,
-  address: {
-    '@type':         'PostalAddress',
-    streetAddress:   SITE.streetAddress,
-    addressLocality: SITE.ville,
-    postalCode:      SITE.cp,
-    addressRegion:   'Essonne',
-    addressCountry:  'FR',
-  },
-};
+const provider = { '@id': `${SITE.url}/#organization` };
 
-const areaServed = { '@type': 'AdministrativeArea', name: 'Essonne', containedInPlace: { '@type': 'State', name: 'Île-de-France' } };
+const areaServed = { '@type': 'AdministrativeArea', name: 'Essonne', containedInPlace: { '@type': 'AdministrativeArea', name: 'Île-de-France' } };
 
 const schema = [
   {

@@ -52,22 +52,7 @@ const prestaCards = orderedServices.map(s => {
 });
 
 // ── Schema : Service (provider = #organization défini sur l'accueil) + Breadcrumb + FAQPage ──
-const provider = {
-  '@type': ['CleaningService', 'LocalBusiness'],
-  '@id':   `${SITE.url}/#organization`,
-  name:    SITE.nom,
-  url:     SITE.url,
-  telephone: SITE.tel.replace(/\s/g, '').replace(/^0/, '+33'),
-  image:   `${SITE.url}${SITE.logo}`,
-  address: {
-    '@type':         'PostalAddress',
-    streetAddress:   SITE.streetAddress,
-    addressLocality: SITE.ville,
-    postalCode:      SITE.cp,
-    addressRegion:   'Essonne',
-    addressCountry:  'FR',
-  },
-};
+const provider = { '@id': `${SITE.url}/#organization` };
 
 const service = {
   '@type':      'Service',
@@ -80,7 +65,7 @@ const service = {
   areaServed: {
     '@type':          'City',
     name:             v.nom,
-    postalCode:       v.cp,
+    address:          { '@type': 'PostalAddress', postalCode: v.cp, addressRegion: 'Essonne', addressCountry: 'FR' },
     containedInPlace: { '@type': 'AdministrativeArea', name: 'Essonne' },
   },
   hasOfferCatalog: {

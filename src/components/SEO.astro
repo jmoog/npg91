@@ -1,6 +1,7 @@
 ---
 // src/components/SEO.astro
 import { SITE } from '../config';
+import { buildGraph } from '../lib/schema';
 
 interface Props {
   title:       string;
@@ -20,23 +21,8 @@ const {
   noindex  = false,
 } = Astro.props;
 
-const schemaStr = schema
-  ? (typeof schema === 'string' ? schema : JSON.stringify(schema, null, 0))
-  : '';
-
-// Schema WebSite minimal commun à toutes les pages.
-// L'entité Organization/CleaningService canonique est définie dans les schemas
-// spécifiques de chaque page (avec le même @id pour que Google déduplique).
-// On ne ré-injecte donc pas l'Organization ici (gain de poids HTML, anti-doublon).
-const schemaWebsite = {
-  '@context':   'https://schema.org',
-  '@type':      'WebSite',
-  '@id':        `${SITE.url}/#website`,
-  name:         `${SITE.nom} — Entreprise de nettoyage Essonne (91)`,
-  url:          SITE.url,
-  inLanguage:   'fr-FR',
-  publisher:    { '@id': `${SITE.url}/#organization` },
-};
+// Un seul bloc JSON-LD par page : entreprise (complète) + site + page + entités de la page
+const jsonld = noindex ? '' : JSON.stringify(buildGraph(canonical, title, description, schema)).replace(/</g, '\\u003c');
 ---
 
 <!-- Essentiels -->
@@ -62,8 +48,5 @@ const schemaWebsite = {
 <meta name="twitter:description" content={description}>
 <meta name="twitter:image"       content={ogImage}>
 
-<!-- Schema.org WebSite (minimal commun) -->
-<script type="application/ld+json" set:html={JSON.stringify(schemaWebsite)} />
-
-<!-- Schema.org spécifique à la page (Organization/RoofingContractor + entités page) -->
-{schemaStr && <script type="application/ld+json" set:html={schemaStr} />}
+<!-- Schema.org (JSON-LD) — voir src/lib/schema.ts -->
+{jsonld && <script type="application/ld+json" set:html={jsonld} />}

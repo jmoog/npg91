@@ -115,68 +115,12 @@ const prestations = [
   { label: "Nettoyage de collectivités",      href: '/services/nettoyage-collectivites/' },
 ];
 
-// === Schema CleaningService (LocalBusiness) ===
-const schema = {
-  '@context':    'https://schema.org',
-  '@type':       ['CleaningService', 'LocalBusiness'],
-  '@id':         `${SITE.url}/#organization`,
-  name:          SITE.nom,
-  alternateName: [
-    "NPG Nettoyage",
-    "Entreprise de nettoyage Essonne",
-    "Entreprise de nettoyage 91",
-    "Société de nettoyage Essonne",
-    "Nettoyage professionnel 91",
-  ],
-  description: "Entreprise de nettoyage professionnel multiservices dans l'Essonne (91) : bureaux, locaux professionnels, parties communes de copropriété, surfaces vitrées, sols, moquettes, espaces verts et nettoyage haute pression. Intervention pour les professionnels, syndics et particuliers.",
-  url:           SITE.url,
-  telephone:     SITE.tel.replace(/\s/g, '').replace(/^0/, '+33'),
-  email:         SITE.email,
-  image:         `${SITE.url}${SITE.logo}`,
-  logo:          `${SITE.url}${SITE.logo}`,
-  founder:       { '@type': 'Person', name: SITE.artisan },
-  identifier:    { '@type': 'PropertyValue', name: 'SIRET', value: SITE.siret.replace(/\s/g, '') },
-  address: {
-    '@type':         'PostalAddress',
-    streetAddress:   SITE.streetAddress,
-    addressLocality: SITE.ville,
-    postalCode:      SITE.cp,
-    addressRegion:   'Essonne',
-    addressCountry:  'FR',
-  },
-  geo:        { '@type': 'GeoCoordinates', latitude: SITE.geo.lat, longitude: SITE.geo.lng },
-  areaServed: { '@type': 'AdministrativeArea', name: 'Essonne', containedInPlace: { '@type': 'State', name: 'Île-de-France' } },
-  knowsAbout: [
-    "Nettoyage de bureaux", "Nettoyage de locaux professionnels", "Nettoyage de parties communes",
-    "Nettoyage de copropriétés", "Nettoyage de surfaces vitrées", "Nettoyage des sols",
-    "Shampooing de moquettes", "Entretien des espaces verts", "Nettoyage haute pression",
-    "Nettoyage de fin de chantier", "Remise en état de locaux",
-  ],
-  hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: `Prestations de nettoyage NPG dans l'Essonne (91)`,
-    itemListElement: SERVICES.map(s => ({
-      '@type': 'Offer',
-      itemOffered: {
-        '@type': 'Service',
-        '@id':  `${SITE.url}/services/${s.slug}/#service`,
-        name:   s.serviceType ?? s.nom,
-        url:    `${SITE.url}/services/${s.slug}/`,
-      },
-    })),
-  },
-  priceRange:         '€€',
-  paymentAccepted:    ['Espèces', 'Chèque', 'Virement bancaire'],
-  currenciesAccepted: 'EUR',
-  openingHours:       'Mo-Fr 07:00-21:00',
-};
 ---
 
 <Layout
   title="Entreprise de nettoyage dans l'Essonne (91) — NPG"
   description="Nettoyage professionnel dans l'Essonne (91) : bureaux, parties communes, vitres, sols et espaces verts. Intervention dans tout le 91, devis sur demande."
   canonical={SITE.url + '/'}
-  schema={schema}
   lcpImage="/assets/img/hero/hero.webp"
 >
 
