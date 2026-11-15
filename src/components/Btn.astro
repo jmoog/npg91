@@ -1,6 +1,6 @@
 ---
 // Boutons du design NPG : message (vert, flèche cerclée), téléphone (smartphone animé, numéro en 06),
-// téléphone sur fond foncé, e-mail (arobase), WhatsApp, lien externe.
+// téléphone sur fond foncé, e-mail (enveloppe), WhatsApp, lien externe.
 import Icon from './Icon.astro';
 import { SITE } from '../config';
 interface Props {
@@ -29,7 +29,7 @@ const ext = external ? { target: '_blank', rel: 'noopener' } : {};
 )}
 {kind === 'mail' && (
   <a class={`btn btn--mail ${cls}`} href={`mailto:${SITE.email}`}>
-    <Icon name="at" class="ico" />
+    <Icon name="mail" class="ico" />
     <span>{label ?? SITE.email}</span>
   </a>
 )}
