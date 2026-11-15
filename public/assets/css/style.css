@@ -614,6 +614,7 @@ textarea.form__input { min-height: 140px; resize: vertical; }
 .fab__popup-role { font-size: 13px; color: var(--text-mid); }
 .fab__popup-msg { margin-bottom: 16px; font-size: 15px; line-height: 1.55; color: var(--text-mid); }
 .fab__popup-actions { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+@media (min-width: 769px) { .fab { display: none; } }
 @media (max-width: 768px) { .fab { opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .25s ease, transform .25s ease, visibility .25s; } .fab.fab--visible { opacity: 1; visibility: visible; transform: none; } }
 
 /* Bandeau cookies : disparaît au défilement */
