@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { isFrenchPhone, spamReason, hasLink, rateLimited } from '../../lib/antispam';
 
 // Cette route doit s'exécuter à la demande (pas de prérendu).
 export const prerender = false;
@@ -287,7 +288,7 @@ const jsonResponse = (status: number, payload: unknown) =>
     headers: { 'content-type': 'application/json' },
   });
 
-export const POST: APIRoute = async ({ request }) => {
+export const POST: APIRoute = async ({ request, clientAddress }) => {
   const apiKey = process.env.BREVO_API_KEY;
   if (!apiKey) {
     console.error('[devis] BREVO_API_KEY missing');
@@ -330,11 +331,36 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   // Validation des champs obligatoires
-  const required = ['nom', 'tel', 'email', 'ville', 'prestation'] as const;
+  const required = ['nom', 'tel', 'email', 'ville'] as const;
   for (const f of required) {
     if (!raw?.[f] || String(raw[f]).trim() === '') {
       return jsonResponse(400, { ok: false, error: `Champ manquant : ${f}` });
     }
+  }
+
+  // ── Anti-spam sur le contenu (vendeurs d'avis, SEO, numéros étrangers…) ──
+  const ip = (request.headers.get('x-forwarded-for') || '').split(',')[0].trim() || (() => { try { return clientAddress; } catch { return ''; } })();
+  const freeText = ['nom', 'societe', 'entreprise', 'secteur', 'ville', 'surface', 'message'].map((k) => (raw?.[k] ? String(raw[k]) : ''));
+  const reason = spamReason(freeText);
+  if (reason) {
+    // Réponse « ok » volontaire : le spammeur croit que son message est parti, rien n'est envoyé.
+    console.warn(`[devis] SPAM bloqué (${reason}) ip=${ip} tel=${String(raw.tel).slice(0, 30)} email=${String(raw.email).slice(0, 80)}`);
+    return jsonResponse(200, { ok: true });
+  }
+  if (!isFrenchPhone(String(raw.tel))) {
+    console.warn(`[devis] Refus : téléphone non français ip=${ip} tel=${String(raw.tel).slice(0, 30)}`);
+    return jsonResponse(400, { ok: false, error: 'Merci d’indiquer un numéro de téléphone français (ex. : 06 12 34 56 78).' });
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(raw.email).trim())) {
+    return jsonResponse(400, { ok: false, error: 'Merci de vérifier votre adresse e-mail.' });
+  }
+  if (hasLink(freeText)) {
+    console.warn(`[devis] Refus : lien dans la demande ip=${ip}`);
+    return jsonResponse(400, { ok: false, error: 'Merci de retirer les liens (adresses de sites web) de votre demande.' });
+  }
+  if (rateLimited(ip)) {
+    console.warn(`[devis] Refus : trop de demandes ip=${ip}`);
+    return jsonResponse(429, { ok: false, error: `Trop de demandes envoyées. Merci de réessayer plus tard ou de nous appeler au ${TEL}.` });
   }
 
   // Sanitize
@@ -343,7 +369,7 @@ export const POST: APIRoute = async ({ request }) => {
     tel:        String(raw.tel).trim().slice(0, 30),
     email:      String(raw.email).trim().slice(0, 200),
     ville:      String(raw.ville).trim().slice(0, 100),
-    prestation: String(raw.prestation).trim().slice(0, 80),
+    prestation: String(raw.prestation || '').trim().slice(0, 80),
     entreprise: String(raw.entreprise || '').trim().slice(0, 120),
     secteur:    String(raw.secteur || '').trim().slice(0, 120),
     message:    String(raw.message || '').trim().slice(0, 4000),
