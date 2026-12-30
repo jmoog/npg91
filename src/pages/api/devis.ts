@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { isFrenchPhone, spamReason, hasLink, rateLimited } from '../../lib/antispam';
+import { isFrenchPhone, isBlocklisted, spamReason, hasLink, rateLimited } from '../../lib/antispam';
 
 // Cette route doit s'exécuter à la demande (pas de prérendu).
 export const prerender = false;
@@ -341,7 +341,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   // ── Anti-spam sur le contenu (vendeurs d'avis, SEO, numéros étrangers…) ──
   const ip = (request.headers.get('x-forwarded-for') || '').split(',')[0].trim() || (() => { try { return clientAddress; } catch { return ''; } })();
   const freeText = ['nom', 'societe', 'entreprise', 'secteur', 'ville', 'surface', 'message'].map((k) => (raw?.[k] ? String(raw[k]) : ''));
-  const reason = spamReason(freeText);
+  const reason = isBlocklisted(String(raw.email), String(raw.tel)) ? 'liste-noire' : spamReason(freeText);
   if (reason) {
     // Réponse « ok » volontaire : le spammeur croit que son message est parti, rien n'est envoyé.
     console.warn(`[devis] SPAM bloqué (${reason}) ip=${ip} tel=${String(raw.tel).slice(0, 30)} email=${String(raw.email).slice(0, 80)}`);
